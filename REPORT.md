@@ -14,7 +14,7 @@ Reference: https://top10.owasp.org/2021/A01_2021-Broken_Access_Control/
 
 ## FLAW 2: A03:2021 — Injection
 
-Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L76
+Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L88
 
 The search view constructs an SQL statement by concatenating the search term into a quoted LIKE expression. Although the owner identifier is passed separately as a parameter, the title term remains executable SQL syntax. Parameterizing one value does not protect other concatenated values in the same statement.
 
@@ -26,7 +26,7 @@ Reference: https://top10.owasp.org/2021/A03_2021-Injection/
 
 ## FLAW 3: A05:2021 — Security Misconfiguration
 
-Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L76
+Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/config/settings.py#L8
 
 The shipped configuration enables Django's debug mode. Requesting an unknown route displays a detailed diagnostic response that identifies the URL configuration and lists configured patterns. This information is not needed by ordinary users and helps someone map the application's structure. It does not imply that every secret setting is exposed; the demonstrated disclosure is specifically routing and diagnostic information.
 
@@ -38,7 +38,7 @@ Reference: https://top10.owasp.org/2021/A05_2021-Security_Misconfiguration/
 
 ## FLAW 4: A07:2021 — Identification and Authentication Failures
 
-Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L76
+Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L24
 
 Registration accepts a password such as `123`. The application uses Django's `create_user`, which hashes the password correctly, but that method does not automatically apply the configured password validators. The problem is therefore a missing credential-strength check, not plaintext password storage. This distinction keeps the flaw in its stated authentication category.
 
@@ -50,7 +50,7 @@ Reference: https://top10.owasp.org/2021/A07_2021-Identification_and_Authenticati
 
 ## FLAW 5: A09:2021 — Security Logging and Monitoring Failures
 
-Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L76
+Source: https://github.com/alexanderbhusemann-oss/notebook-lab/blob/main/notes/views.py#L48
 
 Failed authentication returns a generic message but emits no application security audit event. The project configures an audit logger, yet the original failure branch never uses it. Ordinary web access logs cannot reliably distinguish a rejected login from a normal rendering of the login form because both may return HTTP 200. This leaves operators without useful records of attempted account access.
 
