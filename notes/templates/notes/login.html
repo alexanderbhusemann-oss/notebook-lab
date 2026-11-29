@@ -1,0 +1,1 @@
+{% extends 'notes/base.html' %}{% block content %}<h2>Sign in</h2><p class="error">{{error}}</p><form method="post">{% csrf_token %}<label>Username<input name="username" required></label><label>Password<input name="password" type="password" required></label><button>Sign in</button></form><p><a href="/login/">Sign in</a> · <a href="/register/">Create account</a></p>{% endblock %}

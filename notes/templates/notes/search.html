@@ -1,0 +1,1 @@
+{% extends 'notes/base.html' %}{% block content %}<h2>Search results</h2><p>Search: {{term}}</p>{% for id,title,body in rows %}<article><h3><a href="/notes/{{id}}/">{{title}}</a></h3><p>{{body}}</p></article>{% empty %}<p>No matching notes.</p>{% endfor %}<a href="/">Back</a>{% endblock %}

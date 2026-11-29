@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notebook Lab</title>
+<style>body{font:17px system-ui;background:#edf2f7;color:#17324d;max-width:850px;margin:40px auto;padding:20px}main{background:white;padding:32px;border-radius:18px}input,textarea,button{font:inherit;padding:10px;margin:6px 0;box-sizing:border-box}input,textarea{width:100%}button{background:#17324d;color:white;border:0;border-radius:6px}a{color:#146b8a}li{margin:16px 0}.error{color:#a31515}header{display:flex;justify-content:space-between;align-items:center}small{color:#536779}pre{white-space:pre-wrap}</style></head>
+<body><header><h1>Notebook Lab</h1><span>{% if user.is_authenticated %}{{user.username}} · <a href="/">My notes</a>{% endif %}</span></header><p><small>Local security training · fictional data only</small></p><main>{% block content %}{% endblock %}</main></body></html>
